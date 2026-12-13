@@ -1,65 +1,269 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.2">
-  <style type="text/css">
-    body {background-color: #f9f6f2}
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px Arial; color: #202020; -webkit-text-stroke: #202020}
-    p.p4 {margin: 0.0px 0.0px 20.0px 0.0px; font: 16.0px Arial; color: #244977; -webkit-text-stroke: #244977}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 17.0px Georgia; color: #202020; -webkit-text-stroke: #202020}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 17.0px Georgia; color: #202020; -webkit-text-stroke: #202020; min-height: 20.0px}
-    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Arial; color: #202020; -webkit-text-stroke: #202020; background-color: #ffffff}
-    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Arial; color: #202020; -webkit-text-stroke: #202020; background-color: #ffffff; min-height: 16.0px}
-    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Arial; color: #585858; -webkit-text-stroke: #585858; background-color: #ffffff}
-    p.p13 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Arial; color: #585858; -webkit-text-stroke: #585858; min-height: 16.0px}
-    p.p14 {margin: 0.0px 0.0px 0.0px 0.0px; font: 17.0px Georgia; color: #244977; -webkit-text-stroke: #244977}
-    p.p15 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Arial; color: #585858; -webkit-text-stroke: #585858}
-    li.li2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px Arial; color: #585858; -webkit-text-stroke: #585858}
-    span.s1 {font-kerning: none; background-color: #f9f6f2}
-    span.s2 {background-color: #f9f6f2; -webkit-text-stroke: 0px #000000}
-    span.s3 {font-kerning: none}
-    span.s4 {font-kerning: none; background-color: #ffffff}
-    span.s5 {font-kerning: none; color: #202020; -webkit-text-stroke: 0px #202020}
-    span.s6 {text-decoration: underline ; font-kerning: none; color: #244977; -webkit-text-stroke: 0px #244977}
-    ul.ul1 {list-style-type: none}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tomiris Shakhmarova — Data Science · Research · Education</title>
+<meta name="description" content="Tomiris Shakhmarova — MSc Data Science student at the University of Aberdeen. Data analysis, research and making data science accessible.">
+<style>
+:root{
+  --bg:#f7f5f0; --paper:#ffffff; --ink:#1f2328; --mute:#5f6670; --line:#e4e0d7;
+  --acc:#1f4e79; --acc2:#c0603a; --soft:#eef3f8; --soft2:#fbefe9;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#14171c; --paper:#1c2026; --ink:#e9e6df; --mute:#a3a9b2; --line:#2c323a;
+  --acc:#8fb8e6; --acc2:#e79a78; --soft:#1f2a36; --soft2:#33241f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;transition:background .3s,color .3s}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink);flex:1}
+.brand:hover{text-decoration:none}
+.links{display:flex;gap:22px;font-size:15px}
+.links a{color:var(--mute)}
+.links a:hover,.links a.on{color:var(--ink);text-decoration:none}
+#theme{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;padding:4px 11px;cursor:pointer;font-size:14px}
+@media(max-width:700px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#dots{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:center;padding-top:84px;padding-bottom:84px}
+.avatar{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-family:var(--serif);font-size:64px;box-shadow:0 12px 36px rgba(0,0,0,.15);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);font-weight:700;margin:0 0 6px}
+h1{font-family:var(--serif);font-size:clamp(38px,6vw,60px);line-height:1.05;margin:0 0 14px}
+.lead{font-family:var(--serif);font-size:21px;max-width:640px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:9px 18px;border-radius:24px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr;gap:24px;padding-top:48px;padding-bottom:48px}.avatar{width:130px;height:130px;font-size:42px}}
+
+/* sections */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:32px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 32px}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.about p{font-family:var(--serif);font-size:18.5px;margin:0 0 16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--acc);border-radius:20px;padding:4px 12px;font-size:14px}
+.chip.warm{background:var(--soft2);color:var(--acc2)}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:18px 0 10px}
+.label:first-child{margin-top:0}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0 0 0 26px;list-style:none}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;margin-bottom:26px}
+.tl li:before{content:"";position:absolute;left:-26px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--acc)}
+.tl .when{font-size:13px;color:var(--acc2);font-weight:700;letter-spacing:.04em}
+.tl .what{font-family:var(--serif);font-size:19px;font-weight:700}
+.tl .where{color:var(--mute)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{border:1px solid var(--line);background:var(--paper);color:var(--mute);border-radius:20px;padding:5px 14px;cursor:pointer;font-size:14px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.proj{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.09)}
+.thumb{height:150px;display:grid;place-items:center;font-size:46px;color:#fff}
+.t1{background:linear-gradient(135deg,#1f4e79,#4f8cc9)}
+.t2{background:linear-gradient(135deg,#c0603a,#e8a87c)}
+.t3{background:linear-gradient(135deg,#2e6b5a,#79b8a2)}
+.t4{background:linear-gradient(135deg,#5a3e7a,#a688c9)}
+.proj .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.proj h3{font-family:var(--serif);font-size:20px;margin:0}
+.proj p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.status{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:12px;padding:2px 10px;background:var(--soft2);color:var(--acc2)}
+
+/* publications */
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:18px 0;border-top:1px solid var(--line)}
+.pubs li:first-child{border-top:0}
+.pubs .type{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2)}
+.pubs .title{font-family:var(--serif);font-size:19px}
+.pubs .meta{color:var(--mute);font-size:15px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.contact a.card{display:block;color:var(--ink)}
+.contact a.card:hover{text-decoration:none;border-color:var(--acc)}
+.contact .k{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.contact .v{font-family:var(--serif);font-size:18px;word-break:break-all}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1"><b>T. Shakhmarova</b><b></b></span></p>
-<ul class="ul1">
-  <li class="li2"><span class="s2"></span><span class="s1">About</span></li>
-  <li class="li2"><span class="s2"></span><span class="s1">Publications</span></li>
-  <li class="li2"><span class="s2"></span><span class="s1">Projects</span></li>
-  <li class="li2"><span class="s2"></span><span class="s1">Contact</span></li>
-</ul>
-<h1 style="margin: 0.0px 0.0px 12.0px 0.0px; font: 40.0px Georgia; color: #202020; -webkit-text-stroke: #202020"><span class="s3"><b>Tomiris Shakhmarova</b></span></h1>
-<p class="p4"><span class="s3">MSc Data Science · University of Aberdeen</span></p>
-<p class="p5"><span class="s3">I am interested in data analysis, research and education — especially in how to make data science accessible to people without a technical background.</span></p>
-<h2 style="margin: 0.0px 0.0px 20.0px 0.0px; font: 14.0px Arial; color: #585858; -webkit-text-stroke: #585858"><span class="s3"><b>ABOUT ME</b></span></h2>
-<p class="p5"><span class="s3">I hold a bachelor's degree in Translation Studies and am currently studying for an MSc in Data Science at the University of Aberdeen as a Bolashak scholar.</span></p>
-<p class="p5"><span class="s3">Before my master's, I worked as a research assistant at the Center for Life Sciences, National Laboratory Astana, on grant-funded biomedical projects.<span class="Apple-converted-space"> </span></span></p>
-<p class="p5"><span class="s3">I also volunteer with the United Nations, Translators Without Borders.</span></p>
-<p class="p7"><span class="s3"></span><br></p>
-<h2 style="margin: 0.0px 0.0px 20.0px 0.0px; font: 14.0px Arial; color: #585858; -webkit-text-stroke: #585858"><span class="s3"><b>SKILLS</b></span></h2>
-<p class="p8"><span class="s3">Python</span></p>
-<p class="p8"><span class="s3">R</span></p>
-<p class="p8"><span class="s3">Mathematica</span></p>
-<p class="p8"><span class="s3">Data visualisation</span></p>
-<p class="p8"><span class="s3">Statistical analysis</span></p>
-<p class="p8"><span class="s3">Academic writing</span></p>
-<p class="p8"><span class="s3">English · Russian · Kazakh</span></p>
-<p class="p9"><span class="s3"></span><br></p>
-<h2 style="margin: 0.0px 0.0px 20.0px 0.0px; font: 14.0px Arial; color: #585858; -webkit-text-stroke: #585858; min-height: 16.0px"><span class="s3"><b></b></span><br></h2>
-<h3 style="margin: 0.0px 0.0px 6.0px 0.0px; font: 18.0px Georgia; color: #202020; -webkit-text-stroke: #202020"><span class="s4"><b>Coming soon</b><b></b></span></h3>
-<p class="p12"><span class="s3">Data analysis projects in Python will appear here.</span></p>
-<p class="p13"><span class="s3"></span><br></p>
-<h2 style="margin: 0.0px 0.0px 20.0px 0.0px; font: 14.0px Arial; color: #585858; -webkit-text-stroke: #585858"><span class="s3"><b>CONTACT</b></span></h2>
-<p class="p5"><span class="s3">Email: shakhmarova02@gmail.com<span class="Apple-converted-space"> </span></span></p>
-<p class="p14"><span class="s5">ORCID: <a href="https://orcid.org/0009-0008-6884-3908"><span class="s6">0009-0008-6884-3908</span></a></span></p>
-<p class="p15"><span class="s3">© 2026 Tomiris Shakhmarova</span></p>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">T. Shakhmarova</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#contact">Contact</a>
+  </div>
+  <button id="theme" aria-label="Toggle dark mode">◐</button>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <!-- To add a photo: put photo.jpg in the repo and replace "TS" with <img src="photo.jpg" alt="Tomiris Shakhmarova"> -->
+    <div class="avatar">TS</div>
+    <div>
+      <p class="kicker">Data Science · Research · Education</p>
+      <h1>Tomiris Shakhmarova</h1>
+      <p class="lead">From translating words to translating data. I am interested in making data science accessible to people without a technical background.</p>
+      <div class="btns">
+        <a class="btn pri" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/tomiris-sh">GitHub</a>
+        <a class="btn" href="https://orcid.org/0009-0008-6884-3908">ORCID</a>
+        <a class="btn" href="mailto:shakhmarova02@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about"><div class="wrap grid2 reveal">
+  <div class="about">
+    <h2>About me</h2>
+    <p class="sub">MSc Data Science · University of Aberdeen · Bolashak scholar</p>
+    <p>I hold a bachelor's degree in Translation Studies and am currently studying for an MSc in Data Science at the University of Aberdeen as a Bolashak scholar.</p>
+    <p>Before my master's, I worked as a research assistant at the Center for Life Sciences, National Laboratory Astana, on grant-funded biomedical projects. I also volunteer with the United Nations and Translators Without Borders.</p>
+    <p>Coming into data science from the humanities, I know first-hand how intimidating code and statistics can feel — and I want to help make them clearer for others.</p>
+  </div>
+  <div class="card">
+    <div class="label">Tools</div>
+    <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">Mathematica</span><span class="chip">Excel</span></div>
+    <div class="label">Methods</div>
+    <div class="chips"><span class="chip">Data visualisation</span><span class="chip">Statistical analysis</span><span class="chip">Image &amp; audio analysis</span><span class="chip">Neural networks</span></div>
+    <div class="label">Research &amp; writing</div>
+    <div class="chips"><span class="chip warm">Academic writing</span><span class="chip warm">Grant reports</span><span class="chip warm">Translation</span></div>
+    <div class="label">Languages</div>
+    <div class="chips"><span class="chip warm">Kazakh</span><span class="chip warm">Russian</span><span class="chip warm">English</span></div>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap reveal">
+  <h2>Journey</h2>
+  <p class="sub">How I got from languages to data.</p>
+  <ul class="tl">
+    <li><div class="when">2026 – 2027</div><div class="what">MSc Data Science</div><div class="where">University of Aberdeen, UK · Bolashak International Scholarship</div></li>
+    <li><div class="when">Ongoing</div><div class="what">Volunteer</div><div class="where">United Nations · Translators Without Borders</div></li>
+    <li><div class="when">Before the MSc</div><div class="what">Research Assistant</div><div class="where">Center for Life Sciences, National Laboratory Astana · grant-funded biomedical projects</div></li>
+    <li><div class="when">Bachelor's</div><div class="what">BA Translation Studies</div><div class="where">Where it all started: languages, meaning and communication</div></li>
+  </ul>
+</div></section>
+
+<section id="projects"><div class="wrap reveal">
+  <h2>Projects</h2>
+  <p class="sub">Data analysis projects in Python and other tools. More are on the way.</p>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button><button data-f="python">Python</button><button data-f="viz">Visualisation</button><button data-f="ml">Machine learning</button>
+  </div>
+  <!-- To add a project: copy one <article> block, change the text, link and data-tags. -->
+  <div class="projects" id="plist">
+    <article class="proj" data-tags="python viz">
+      <div class="thumb t1">📊</div>
+      <div class="body"><span class="status">Coming soon</span><h3>Data visualisation project</h3><p>A short visual story built from an open data set, with clear charts for a non-technical audience.</p></div>
+    </article>
+    <article class="proj" data-tags="ml">
+      <div class="thumb t2">🎧</div>
+      <div class="body"><span class="status">Coming soon</span><h3>Spoken digit recognition</h3><p>Classifying spoken digits from audio using MFCC features and a convolutional neural network.</p></div>
+    </article>
+    <article class="proj" data-tags="python">
+      <div class="thumb t3">🧬</div>
+      <div class="body"><span class="status">Coming soon</span><h3>Biomedical data analysis</h3><p>Exploring a public biomedical data set in Python: cleaning, statistics and visualisation.</p></div>
+    </article>
+    <article class="proj" data-tags="python ml">
+      <div class="thumb t4">🎓</div>
+      <div class="body"><span class="status">Summer 2027</span><h3>MSc dissertation</h3><p>My independent data science research project at the University of Aberdeen.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="publications"><div class="wrap reveal">
+  <h2>Publications</h2>
+  <p class="sub">Research outputs from my work at the National Laboratory Astana. Full list on <a href="https://orcid.org/0009-0008-6884-3908">ORCID</a>.</p>
+  <!-- Replace the placeholders below with your real titles, co-authors, venue and year. -->
+  <ul class="pubs">
+    <li><div class="type">Patent</div><div class="title">[Title of the utility-model patent]</div><div class="meta">[Co-authors] · [Year]</div></li>
+    <li><div class="type">Article · in preparation</div><div class="title">[Working title of the paper]</div><div class="meta">[Co-authors] · [Journal, if known]</div></li>
+  </ul>
+</div></section>
+
+<section id="contact"><div class="wrap reveal">
+  <h2>Contact</h2>
+  <p class="sub">I'm happy to hear about research, teaching and data projects.</p>
+  <div class="contact">
+    <a class="card" href="mailto:shakhmarova02@gmail.com"><div class="k">Email</div><div class="v">shakhmarova02@gmail.com</div></a>
+    <a class="card" href="https://orcid.org/0009-0008-6884-3908"><div class="k">ORCID</div><div class="v">0009-0008-6884-3908</div></a>
+    <a class="card" href="https://github.com/tomiris-sh"><div class="k">GitHub</div><div class="v">github.com/tomiris-sh</div></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© <span id="yr">2026</span> Tomiris Shakhmarova</div></footer>
+
+<script>
+// theme toggle (remembered in this browser when possible)
+(function(){
+  const root=document.documentElement;
+  let saved=null; try{saved=localStorage.getItem('theme')}catch(e){}
+  if(saved) root.setAttribute('data-theme',saved);
+  else if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme','dark');
+  document.getElementById('theme').onclick=()=>{
+    const t=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',t); try{localStorage.setItem('theme',t)}catch(e){}
+  };
+})();
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// project filters
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('#plist .proj').forEach(p=>{p.style.display=(f==='all'||p.dataset.tags.split(' ').includes(f))?'':'none'});
+});
+
+// reveal on scroll
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+// gentle "data points" background in the hero
+(function(){
+  const c=document.getElementById('dots'),x=c.getContext('2d');
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,P=[];
+  function size(){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    P=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));}
+  function draw(){
+    const cs=getComputedStyle(document.documentElement),a=cs.getPropertyValue('--acc').trim(),b=cs.getPropertyValue('--line').trim();
+    x.clearRect(0,0,W,H);
+    for(let i=0;i<P.length;i++){const p=P[i];
+      if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+      for(let j=i+1;j<P.length;j++){const q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<9000){x.strokeStyle=b;x.globalAlpha=1-d/9000;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}}
+      x.globalAlpha=.8;x.fillStyle=a;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill();}
+    x.globalAlpha=1; if(!still) requestAnimationFrame(draw);
+  }
+  size();addEventListener('resize',size);draw();
+})();
+</script>
 </body>
 </html>
